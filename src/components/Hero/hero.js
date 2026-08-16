@@ -154,18 +154,65 @@ function initHeroEffects() {
 
   // 1. Interactive 3D Card Effect
   if (card) {
-    card.addEventListener("mousemove", (e) => {
+    const cardWrapper = card.closest('.hero-right') || card;
+    let isHovered = false;
+    let mouseX = 0;
+    let mouseY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let currentTiltX = 8;   // Initial resting X tilt
+    let currentTiltY = -12; // Initial resting Y tilt
+    let floatAngle = 0;
+
+    cardWrapper.addEventListener("mouseenter", () => {
+      isHovered = true;
+    });
+
+    cardWrapper.addEventListener("mousemove", (e) => {
       const box = card.getBoundingClientRect();
       const x = e.clientX - box.left - box.width / 2;
       const y = e.clientY - box.top - box.height / 2;
-      const tiltX = -(y / (box.height / 2)) * 8;
-      const tiltY = (x / (box.width / 2)) * 8;
-      card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+      
+      mouseX = (x / (box.width / 2)) * 10;
+      mouseY = (y / (box.height / 2)) * 10;
+      
+      // Target tilt when hovered (symmetrical range centered around 0 when fully hovered, or relative)
+      currentTiltX = 8 - (y / (box.height / 2)) * 14;
+      currentTiltY = -12 + (x / (box.width / 2)) * 14;
     });
 
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+    cardWrapper.addEventListener("mouseleave", () => {
+      isHovered = false;
+      mouseX = 0;
+      mouseY = 0;
     });
+
+    function animateCard() {
+      if (!isHovered) {
+        // Idle floating/bouncing effect with initial stylish tilt
+        floatAngle += 0.04;
+        const floatY = Math.sin(floatAngle) * 8; // Bounces up and down by ~8px
+        
+        currentX += (0 - currentX) * 0.1;
+        currentY += (floatY - currentY) * 0.1;
+        
+        // Smoothly return to the default resting tilt when mouse leaves
+        currentTiltX += (8 - currentTiltX) * 0.1;
+        currentTiltY += (-12 - currentTiltY) * 0.1;
+        
+        card.style.transform = `perspective(1000px) translate(${currentX}px, ${currentY}px) rotateX(${currentTiltX}deg) rotateY(${currentTiltY}deg) rotate(-2deg)`;
+      } else {
+        // Smoothly follow and tilt with the mouse cursor
+        currentX += (mouseX - currentX) * 0.15;
+        currentY += (mouseY - currentY) * 0.15;
+
+        card.style.transform = `perspective(1000px) translate(${currentX}px, ${currentY}px) rotateX(${currentTiltX}deg) rotateY(${currentTiltY}deg) rotate(-2deg)`;
+      }
+
+      requestAnimationFrame(animateCard);
+    }
+
+    animateCard();
   }
 
   // 2. Simplified Canvas Squares Animation (Rising Loop)
