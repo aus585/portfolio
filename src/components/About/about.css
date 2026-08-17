@@ -161,22 +161,37 @@
     color: #cbd5e1;
 }
 
+/* Glowing Pulse Animation for Run Button */
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0 0 4px rgba(39, 201, 63, 0.224), inset 0 0 2px rgba(39, 201, 63, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 16px rgba(39, 201, 63, 0.572), 0 0 6px rgba(39, 201, 63, 0.308), inset 0 0 6px rgba(39, 201, 63, 0.312);
+    }
+    100% {
+        box-shadow: 0 0 4px rgba(39, 201, 63, 0.3), inset 0 0 2px rgba(39, 201, 63, 0.2);
+    }
+}
+
 .ide-action-btn-green {
     background: rgba(39, 201, 63, 0.15);
-    border: 1px solid rgba(39, 201, 63, 0.4);
+    border: 1px solid rgba(39, 201, 63, 0.5);
     color: #27c93f;
     padding: 5px 12px;
     border-radius: 6px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
+    animation: glowPulse 2.2s infinite ease-in-out;
     transition: all 0.3s ease;
 }
 
 .ide-action-btn-green:hover {
     background: #27c93f;
     color: #ffffff;
-    box-shadow: 0 0 12px rgba(39, 201, 63, 0.5);
+    box-shadow: 0 0 20px rgba(39, 201, 63, 0.9);
+    animation: none; /* Pause pulse on hover for a solid active look */
 }
 
 .ide-action-btn {
@@ -232,13 +247,13 @@
     margin-bottom: 16px;
 }
 
-/* Syntax Highlighting */
-.syntax-keyword { color: #c678dd; }
-.syntax-variable { color: #e5c07b; }
-.syntax-property { color: #61afef; }
-.syntax-string { color: #98c379; }
-.syntax-boolean { color: #d19a66; }
-.syntax-punctuation { color: #abb2bf; }
+/* Exact Reference Image Syntax Highlighting Colors */
+.syntax-keyword { color: #e06c75; font-weight: 600; } /* const -> red/orange */
+.syntax-variable { color: #61afef; } /* build -> light blue */
+.syntax-property { color: #61afef; } /* object keys -> light blue */
+.syntax-string { color: #61afef; } /* string values -> light blue */
+.syntax-boolean { color: #61afef; } /* boolean -> light blue */
+.syntax-closing { color: #e5c07b; } /* closing }; -> yellow */
 
 .build-output-sequence {
     font-family: monospace;
