@@ -134,6 +134,15 @@ export function About() {
       animate();
     }
 
+    // Helper function for constant-width progress bars
+    function createProgressBar(percentage, totalSlots = 20) {
+      const filledCount = Math.round((percentage / 100) * totalSlots);
+      const emptyCount = totalSlots - filledCount;
+      const filledChar = "═";
+      const emptyChar = "░";
+      return `[${filledChar.repeat(filledCount)}${emptyChar.repeat(emptyCount)}] ${percentage}%`;
+    }
+
     // 2. VS Code Build & View Swapping Logic
     const ideContainer = document.getElementById("ideContainer");
     const runBtn = document.getElementById("runBuildBtn");
@@ -185,18 +194,11 @@ export function About() {
     function syntaxHighlight(text) {
       let escaped = escapeHtml(text);
       
-      // Match exactly the color layout shown in the reference image
-      // 1. Strings (bright blue in the reference image)
       escaped = escaped.replace(/("[^"]*")/g, '<span class="syntax-string">$1</span>');
-      // 2. Keywords (const - red/orange)
       escaped = escaped.replace(/\b(const)\b/g, '<span class="syntax-keyword">$1</span>');
-      // 3. Variables (build - white/light text)
       escaped = escaped.replace(/\b(build)\b/g, '<span class="syntax-variable">$1</span>');
-      // 4. Properties (problem, idea, design, etc. - light blue)
       escaped = escaped.replace(/\b(problem|idea|design|experience|interface|interaction|development|frontend|backend|ai|testing|result)\b/g, '<span class="syntax-property">$1</span>');
-      // 5. Booleans (true - light blue)
       escaped = escaped.replace(/\b(true|false)\b/g, '<span class="syntax-boolean">$1</span>');
-      // 6. Closing curly brace at the very end line 24 (yellow)
       escaped = escaped.replace(/(};\s*)$/, '<span class="syntax-closing">$1</span>');
 
       return escaped;
@@ -497,7 +499,7 @@ export function About() {
           showHelpList();
           break;
         case "projects":
-          appendTerminalLineTypewriter(`\n/projects\n\n01  HeritageLens\n    AR + AI Heritage Experience\n    status: [═══════════════════════░░░░] 75%\n\n02  FITusion\n    Fitness & Interactive Web\n    status: [════════════════════════════] 100%\n\n03  Healthcare\n    Digital Health Solution\n    status: [══════════════════░░░░░░░░░] 60%\n\n3 projects loaded.\n`, () => {
+          appendTerminalLineTypewriter(`\n/projects\n\n01  HeritageLens\n    AR + AI Heritage Experience\n    status: ${createProgressBar(25)}\n\n02  FITusion\n    Fitness & Interactive Web\n    Frontend     ██████████  100%\n    AI Integration ██████████  100%\n    Backend      ░░░░░░░░░░    0%\n\n    Overall      ${createProgressBar(80)}\n\n    STATUS: ACTIVE\n    > Improving UI/UX\n    > Backend integration planned\n\n03  BMW Landing Page\n    High-Performance Automotive UI\n    status: ${createProgressBar(100)}\n`, () => {
             const projLink = document.createElement("div");
             projLink.className = "terminal-clickable-link";
             projLink.innerHTML = "[ VIEW PROJECTS → ]";
@@ -506,6 +508,12 @@ export function About() {
               if (projectsSec) projectsSec.scrollIntoView({ behavior: "smooth" });
             });
             terminalHistory.appendChild(projLink);
+
+            const moreLink = document.createElement("div");
+            moreLink.style.marginTop = "8px";
+            moreLink.innerHTML = `<a href="https://github.com/aus585" target="_blank" class="terminal-clickable-link" style="text-decoration: underline;">[ MORE (GITHUB) → ]</a>`;
+            terminalHistory.appendChild(moreLink);
+
             appendActivePromptRow();
           });
           break;
