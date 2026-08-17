@@ -1,5 +1,5 @@
 /* =========================================
-   UPDATED ABOUT.JS (Manual Run with Auto-Reset)
+   UPDATED ABOUT.JS
    ========================================= */
 import "./about.css";
 
@@ -151,11 +151,28 @@ export function About() {
     let visitorName = "";
 
     const rawCodeText = `const build = {
-  idea: "Solve a problem",
-  design: "Shape the experience",
-  code: "Build the solution",
-  ai: true,
-  test: "Improve the result"
+  problem: "Identify a real need",
+  idea: "Find a meaningful solution",
+
+  design: {
+    experience: "Simple",
+    interface: "Intuitive",
+    interaction: "Engaging"
+  },
+
+  development: {
+    frontend: "Build",
+    backend: "Connect",
+    ai: true
+  },
+
+  testing: [
+    "Test",
+    "Improve",
+    "Repeat"
+  ],
+
+  result: "Create something useful"
 };`;
 
     function escapeHtml(str) {
@@ -167,13 +184,22 @@ export function About() {
 
     function syntaxHighlight(text) {
       let escaped = escapeHtml(text);
-      return escaped
-        .replace(/\b(const)\b/g, '<span class="syntax-keyword">$1</span>')
-        .replace(/\b(build)\b/g, '<span class="syntax-variable">$1</span>')
-        .replace(/\b(idea|design|code|ai|test)\b/g, '<span class="syntax-property">$1</span>')
-        .replace(/("[^"]*")/g, '<span class="syntax-string">$1</span>')
-        .replace(/\b(true|false)\b/g, '<span class="syntax-boolean">$1</span>')
-        .replace(/([\{\}\[\]:,;=])/g, '<span class="syntax-punctuation">$1</span>');
+      
+      // Match exactly the color layout shown in the reference image
+      // 1. Strings (bright blue in the reference image)
+      escaped = escaped.replace(/("[^"]*")/g, '<span class="syntax-string">$1</span>');
+      // 2. Keywords (const - red/orange)
+      escaped = escaped.replace(/\b(const)\b/g, '<span class="syntax-keyword">$1</span>');
+      // 3. Variables (build - white/light text)
+      escaped = escaped.replace(/\b(build)\b/g, '<span class="syntax-variable">$1</span>');
+      // 4. Properties (problem, idea, design, etc. - light blue)
+      escaped = escaped.replace(/\b(problem|idea|design|experience|interface|interaction|development|frontend|backend|ai|testing|result)\b/g, '<span class="syntax-property">$1</span>');
+      // 5. Booleans (true - light blue)
+      escaped = escaped.replace(/\b(true|false)\b/g, '<span class="syntax-boolean">$1</span>');
+      // 6. Closing curly brace at the very end line 24 (yellow)
+      escaped = escaped.replace(/(};\s*)$/, '<span class="syntax-closing">$1</span>');
+
+      return escaped;
     }
 
     function typeWriterCode(callback) {
@@ -195,7 +221,7 @@ export function About() {
           if (lineNumbers) lineNumbers.textContent = lineNumStr;
 
           charIndex++;
-          setTimeout(typeNext, 20);
+          setTimeout(typeNext, 15);
         } else {
           if (callback) callback();
         }
@@ -298,7 +324,7 @@ export function About() {
       });
     }
 
-    // ▶ RUN Action Sequence (Manual trigger, auto-reset to first code after completion)
+    // ▶ RUN Action Sequence with ASCII Box Flowchart Output
     function triggerBuildSequence() {
       if (isRunningBuild) return;
       isRunningBuild = true;
@@ -310,9 +336,15 @@ export function About() {
       outputSeq.classList.add("active");
 
       const steps = [
-        "> Initializing build...",
-        "> Reading build.js...",
-        "> Processing..."
+        "> Initializing...",
+        "> Analyzing problem...",
+        "✓ Idea ready",
+        "> Building experience...",
+        "✓ Build complete",
+        "> Running tests...",
+        "✓ Tests passed",
+        "> Optimizing...",
+        "✓ Ready to launch"
       ];
 
       let stepIndex = 0;
@@ -320,6 +352,10 @@ export function About() {
         if (stepIndex < steps.length) {
           const div = document.createElement("div");
           div.className = "build-step-line";
+          if (steps[stepIndex].includes("✓")) {
+            div.style.color = "#27c93f";
+            div.style.fontWeight = "bold";
+          }
           outputSeq.appendChild(div);
           
           let charIdx = 0;
@@ -328,11 +364,11 @@ export function About() {
             if (charIdx <= fullLineText.length) {
               div.textContent = fullLineText.substring(0, charIdx);
               charIdx++;
-              setTimeout(typeStepChar, 15);
+              setTimeout(typeStepChar, 10);
             } else {
               outputSeq.scrollTop = outputSeq.scrollHeight;
               stepIndex++;
-              setTimeout(runNextStep, 300);
+              setTimeout(runNextStep, 200);
             }
           }
           typeStepChar();
@@ -341,17 +377,31 @@ export function About() {
             outputSeq.innerHTML = "";
 
             const flowLines = [
-              "> IDEA",
-              "  ↓",
-              "> DESIGN",
-              "  ↓",
-              "> CODE",
-              "  ↓",
-              "> AI",
-              "  ↓",
-              "> TEST",
-              "  ↓",
-              "> ✓ BUILD COMPLETE"
+              "┌─────────┐",
+              "│ PROBLEM │",
+              "└────┬────┘",
+              "     ↓",
+              "┌─────────┐",
+              "│  IDEA   │",
+              "└────┬────┘",
+              "     ↓",
+              "┌─────────┐",
+              "│ DESIGN  │",
+              "└────┬────┘",
+              "     ↓",
+              "┌─────────┐",
+              "│  BUILD  │",
+              "└────┬────┘",
+              "     ↓",
+              "┌─────────┐",
+              "│   AI    │",
+              "└────┬────┘",
+              "     ↓",
+              "┌─────────┐",
+              "│  TEST   │",
+              "└────┬────┘",
+              "     ↓",
+              "✓ READY"
             ];
 
             let flowIdx = 0;
@@ -359,38 +409,28 @@ export function About() {
               if (flowIdx < flowLines.length) {
                 const fDiv = document.createElement("div");
                 fDiv.className = "build-step-line";
-                fDiv.style.fontWeight = flowLines[flowIdx].includes("✓") || flowLines[flowIdx].includes(">") ? "bold" : "normal";
+                fDiv.style.fontFamily = "monospace";
+                fDiv.style.lineHeight = "1.2";
                 if (flowLines[flowIdx].includes("✓")) {
                   fDiv.style.color = "#27c93f";
+                  fDiv.style.fontWeight = "bold";
                 }
                 outputSeq.appendChild(fDiv);
                 
-                let fCharIdx = 0;
-                const fText = flowLines[flowIdx];
-                function typeFlowChar() {
-                  if (fCharIdx <= fText.length) {
-                    fDiv.textContent = fText.substring(0, fCharIdx);
-                    fCharIdx++;
-                    setTimeout(typeFlowChar, 15);
-                  } else {
-                    outputSeq.scrollTop = outputSeq.scrollHeight;
-                    flowIdx++;
-                    setTimeout(printFlowStep, 150);
-                  }
-                }
-                typeFlowChar();
+                fDiv.textContent = flowLines[flowIdx];
+                outputSeq.scrollTop = outputSeq.scrollHeight;
+                flowIdx++;
+                setTimeout(printFlowStep, 80);
 
               } else {
-                // After build completion, wait 2 seconds then reset back to the original code view with typewriter effect
                 setTimeout(() => {
                   outputSeq.classList.remove("active");
                   outputSeq.innerHTML = "";
                   if (runBtn) runBtn.style.opacity = "1";
                   isRunningBuild = false;
                   
-                  // Typewriter re-load of the initial code
                   typeWriterCode();
-                }, 2000);
+                }, 2500);
               }
             }
             printFlowStep();
@@ -408,7 +448,6 @@ export function About() {
       });
     }
 
-    // Terminal Typewriter Output for Replies
     function appendTerminalLineTypewriter(text, callback) {
       const line = document.createElement("div");
       line.className = "terminal-line";
@@ -420,7 +459,7 @@ export function About() {
           line.textContent = text.substring(0, charIdx);
           charIdx++;
           terminalHistory.scrollTop = terminalHistory.scrollHeight;
-          setTimeout(typeChar, 12);
+          setTimeout(typeChar, 10);
         } else {
           if (callback) callback();
         }
@@ -458,7 +497,7 @@ export function About() {
           showHelpList();
           break;
         case "projects":
-          appendTerminalLineTypewriter(`\n/projects\n\n01  HeritageLens\n    AR + AI Heritage Experience\n\n02  FITusion\n    Fitness & Interactive Web\n\n03  Healthcare\n    Digital Health Solution\n\n3 projects loaded.\n`, () => {
+          appendTerminalLineTypewriter(`\n/projects\n\n01  HeritageLens\n    AR + AI Heritage Experience\n    status: [═══════════════════════░░░░] 75%\n\n02  FITusion\n    Fitness & Interactive Web\n    status: [════════════════════════════] 100%\n\n03  Healthcare\n    Digital Health Solution\n    status: [══════════════════░░░░░░░░░] 60%\n\n3 projects loaded.\n`, () => {
             const projLink = document.createElement("div");
             projLink.className = "terminal-clickable-link";
             projLink.innerHTML = "[ VIEW PROJECTS → ]";
@@ -494,10 +533,6 @@ export function About() {
             appendActivePromptRow();
           });
           break;
-        case "clear":
-          terminalHistory.innerHTML = "";
-          appendActivePromptRow();
-          break;
         case "exit":
           appendTerminalLineTypewriter("Closing session...\nReturning to build environment...", () => {
             setTimeout(() => { switchToCode(); }, 400);
@@ -519,7 +554,7 @@ export function About() {
     }
 
     function showHelpList() {
-      appendTerminalLineTypewriter(`\nAvailable commands:\n\nprojects   → Explore my work\nstatus     → Current focus\nfeedback   → Leave a suggestion\ncontact    → Let's connect\nclear      → Clear terminal\nexit       → Back to code\n`);
+      appendTerminalLineTypewriter(`\nAvailable commands:\n\nprojects   → Explore my work\nstatus     → Current focus\nfeedback   → Leave a suggestion\ncontact    → Let's connect\nexit       → Back to code\n`);
     }
 
     if (aboutSection) {
@@ -527,7 +562,6 @@ export function About() {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     aboutSection.classList.add("active");
-                    // Initial load of the code via typewriter effect when section comes into view
                     setTimeout(() => { typeWriterCode(); }, 400);
                     aboutObserver.disconnect();
                 }
