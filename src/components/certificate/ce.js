@@ -76,11 +76,27 @@ export function Certificates() {
     },
     {
       id: "10",
-      title: "Certificate of Participationn",
+      title: "Certificate of Participation",
       platform: "Smart India Hackathon 2025",
       date: "Sep 2026",
       photoUrl: "/photo/sih.png",
       link: "https://drive.google.com/file/d/1EpBZAAJG7T5Hp0fCeb9ywuCYsfKDO9Sr/view?usp=drive_link"
+    },
+    {
+      id: "11",
+      title: "Prompt Engineering",
+      platform: "Coursera (Vanderbilt University)",
+      date: "Oct 2026",
+      photoUrl: "/photo/prompt.png",
+      link: "https://drive.google.com/file/d/11YPJmPo5k5ATt-Fjqq_PNg1TTvpBmIC5/view?usp=drive_link"
+    },
+        {
+      id: "12",
+      title: "Generative AI Fundamental",
+      platform: "Coursera (IBM)",
+      date: "Sep 2026",
+      photoUrl: "/photo/gen.png",
+      link: "https://drive.google.com/file/d/1PGuE3XdrAC0e9Q8RCutH4v3TF44JdUKn/view?usp=drive_link"
     },
 
   ];
