@@ -13,6 +13,15 @@ export function Projects() {
     },
     {
       id: "02",
+      title: "HeritageLens (Heritage Exploration Web Application)",
+      description: "HeritageLens is a modern, interactive heritage exploration web application designed to help users discover historical monuments, cultural landmarks and heritage destinations. The application features an engaging and visually appealing interface with intuitive navigation, user authentication, monument discovery, search functionality, nearby heritage locations and detailed monument information. It focuses on providing an immersive digital experience through attractive visuals, responsive layouts and user-friendly interactions, making it easier for users to explore and learn about India's rich cultural heritage.",
+      image: "/photo/HeritageLens.png",
+      tags: ["HTML", "CSS", "JavaScript", "React.js", "Node.js", "Express.js", "MongoDB"],
+      liveLink: "put you link ",
+      githubLink: "put you link "
+    },
+    {
+      id: "03",
       title: "BMW Landing Page – Responsive Automotive Website",
       description: "A modern and responsive landing page inspired by BMW's premium brand identity. The project showcases luxury vehicles through an immersive hero section, interactive car cards, smooth scrolling, and engaging UI animations. The design emphasizes clean layouts, visual appeal, and responsive user experience across different screen sizes.",
       image: "/photo/landing page.png",
@@ -21,7 +30,7 @@ export function Projects() {
       githubLink: "https://github.com/aus585/SCT_WD_01"
     },
     {
-      id: "03",
+      id: "04",
       title: "Tic Tac Toe – Interactive Web Game",
       description: "An interactive and responsive Tic Tac Toe web application built with a focus on clean design and engaging gameplay. The project features a modern user interface, real-time game logic, winner detection, draw handling, and seamless user interactions, providing an enjoyable experience across desktop and mobile devices.",
       image: "/photo/tic tac toe.png",
@@ -30,7 +39,7 @@ export function Projects() {
       githubLink: "https://github.com/aus585/SCT_WD_03"
     },
     {
-      id: "04",
+      id: "05",
       title: "Stopwatch – Web Application",
       description: "A modern and responsive stopwatch web application designed for accurate time tracking with a clean and intuitive user interface. The application provides start, pause, reset, and lap recording functionalities while delivering smooth interactions and a seamless user experience across desktop and mobile devices.",
       image: "/photo/stopwatch.png",
